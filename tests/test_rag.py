@@ -134,7 +134,7 @@ def test_load_articles_formato_errado_diz_a_linha(tmp_path):
     for ruim in ("[1]", "{}", "não é json"):
         arq = tmp_path / "a.jsonl"
         arq.write_text('{"artigo": "1", "texto": "Texto"}\n' + ruim + "\n", encoding="utf-8")
-        with pytest.raises(ValueError, match="a.jsonl linha 2"):
+        with pytest.raises(ValueError, match=r"a\.jsonl linha 2"):
             load_articles(arq)
 
 
