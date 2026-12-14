@@ -108,3 +108,9 @@ def test_build_index_metodo_desconhecido_levanta_valueerror():
 def test_evaluate_sem_perguntas_da_erro_claro():
     with pytest.raises(ValueError, match="vazia"):
         evaluate(BM25([Article("1", "texto qualquer")]), [], k=3)
+
+
+def test_perguntas_jsonl_com_bom_sao_lidas(tmp_path):
+    arquivo = tmp_path / "perguntas.jsonl"
+    arquivo.write_text('{"q": "x"}\n{"q": "y"}\n', encoding="utf-8-sig")
+    assert load_questions(arquivo) == [{"q": "x"}, {"q": "y"}]

@@ -18,7 +18,7 @@ METHODS = ("bm25", "denso", "hibrido")
 
 
 def load_questions(path: Path = QUESTIONS) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
 
 def build_index(method: str, articles: list[Article], encoder=None):
