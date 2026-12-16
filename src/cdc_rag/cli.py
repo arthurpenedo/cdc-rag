@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .evaluation import METHODS, build_index, evaluate, load_questions
 from .retrieval import BM25, load_articles
 
@@ -22,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="cdc-rag")
+    parser.add_argument("--version", action="version", version=f"cdc-rag {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name in ("buscar", "perguntar"):
         p = sub.add_parser(name)
